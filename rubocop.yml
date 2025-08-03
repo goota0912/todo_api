@@ -1,0 +1,50 @@
+# rubocop.yml
+
+Rails:
+  Enabled: true
+
+CleanArchitecture:
+  # Controller → UseCaseは許可、UseCase → ControllerはNG
+  LayeredArchitecture:
+    - From: 'app/controllers'
+      To: 'app/usecases'
+      Enabled: true
+    - From: 'app/usecases'
+      To: 'app/controllers'
+      Enabled: false
+    
+    # UseCase → Repositoryは許可、Repository → UseCaseはNG
+    - From: 'app/usecases'
+      To: 'app/repositories'
+      Enabled: true
+    - From: 'app/repositories'
+      To: 'app/usecases'
+      Enabled: false
+
+    # RepositoryImpl → Repositoryは許可、Repository → RepositoryImplはNG
+    - From: 'app/repositories/impl'
+      To: 'app/repositories'
+      Enabled: true
+    - From: 'app/repositories'
+      To: 'app/repositories/impl'
+      Enabled: false
+
+    # UsecaseImpl →　Usecaseは許可、Usecase　→　UseaseImplはNG
+    - From: 'app/usecases/impl'
+      To: 'app/usecases'
+      Enabled: true
+    - From: 'app/usecases'
+      To: 'app/usecases/impl'
+      Enabled: false
+
+    
+    # Entity → UseCase, Repository、Controllerに依存しない
+    - From: 'app/domains'
+      To: 'app/usecases'
+      Enabled: false
+    - From: 'app/domains'
+      To: 'app/repositories'
+      Enabled: false
+    - From: 'app/domains'
+      To: 'app/controllers'
+      Enabled: false
